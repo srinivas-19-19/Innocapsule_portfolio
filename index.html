@@ -1,33 +1,228 @@
 <!doctype html>
 <html lang="en" class="scroll-smooth">
-  <head>
-    <meta charset="UTF-8" />
-    <script>
-      (function() {
-        try {
-          var saved = localStorage.getItem('innocapsule_theme');
-          if (saved === 'dark') {
-            document.documentElement.classList.add('dark');
-          } else {
-            document.documentElement.classList.remove('dark');
-          }
-        } catch(e) {}
-      })();
-    </script>
-    <link rel="icon" type="image/svg+xml" href="/Innocapsule_portfolio/favicon.svg" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
-    <meta name="theme-color" content="#06070B" />
-    <title>Innocapsule — Ideas → Intelligence → Products</title>
-    <meta name="description" content="Innocapsule is a technology startup building modern digital products, intelligent systems, and scalable software experiences." />
 
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
-    <script type="module" crossorigin src="/Innocapsule_portfolio/assets/index-ZOoh-beo.js"></script>
-    <link rel="stylesheet" crossorigin href="/Innocapsule_portfolio/assets/index-BxLZpDd5.css">
-  </head>
-  <body class="bg-[#F8F9FA] dark:bg-[#090B0E] text-[#111827] dark:text-[#F3F4F6] antialiased selection:bg-[#FF4500]/20 selection:text-[#FF4500] overflow-x-hidden min-h-screen transition-colors duration-300">
-    <div id="root"></div>
-  </body>
+<head>
+  <meta charset="UTF-8" />
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem('innocapsule_theme');
+        if (saved === 'dark') {
+          document.documentElement.classList.add('dark');
+        } else {
+          document.documentElement.classList.remove('dark');
+        }
+      } catch (e) { }
+    })();
+  </script>
+
+  <!-- Primary SEO Meta Tags -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>InnoCapsule — AI Systems, Full-Stack Web &amp; Product Studio</title>
+  <meta name="description"
+    content="InnoCapsule builds scalable full-stack web platforms, AI agents, and custom digital products. Explore MediQuee, Mantralayam Stays, and our engineering team." />
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1" />
+  <meta name="author" content="InnoCapsule" />
+  <meta name="theme-color" content="#FF4500" />
+  <link rel="canonical" href="https://innocapsule.in/" />
+
+  <!-- Icons & Web Manifest -->
+  <link rel="icon" type="image/svg+xml" href="/Innocapsule_portfolio/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="1024x1024" href="/Innocapsule_portfolio/brand/innocapsule-icon-square.png" />
+  <link rel="apple-touch-icon" href="/Innocapsule_portfolio/brand/innocapsule-icon-square.png" />
+  <link rel="manifest" href="/Innocapsule_portfolio/site.webmanifest" />
+
+  <!-- Open Graph / Social Sharing -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="InnoCapsule" />
+  <meta property="og:locale" content="en_US" />
+  <meta property="og:url" content="https://innocapsule.in/" />
+  <meta property="og:title" content="InnoCapsule — AI Systems, Full-Stack Web &amp; Product Studio" />
+  <meta property="og:description"
+    content="InnoCapsule builds scalable full-stack web platforms, AI agents, and custom digital products. Explore MediQuee, Mantralayam Stays, and our engineering team." />
+  <meta property="og:image" content="https://innocapsule.in/og-image.png" />
+  <meta property="og:image:secure_url" content="https://innocapsule.in/og-image.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="InnoCapsule — Software, Web and AI Engineering Startup Studio" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="InnoCapsule — AI Systems, Full-Stack Web &amp; Product Studio" />
+  <meta name="twitter:description"
+    content="InnoCapsule builds scalable full-stack web platforms, AI agents, and custom digital products. Explore MediQuee, Mantralayam Stays, and our engineering team." />
+  <meta name="twitter:image" content="https://innocapsule.in/og-image.png" />
+  <meta name="twitter:image:alt" content="InnoCapsule — Software, Web and AI Engineering Startup Studio" />
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&display=swap"
+    rel="stylesheet" />
+
+  <!-- Schema.org JSON-LD Structured Data -->
+  <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@graph": [
+          {
+            "@type": "Organization",
+            "@id": "https://innocapsule.in/#organization",
+            "name": "InnoCapsule",
+            "alternateName": "Innocapsule",
+            "url": "https://innocapsule.in/",
+            "description": "Technology startup focused on turning ambitious ideas into reliable digital products, intelligent AI systems, and scalable full-stack software.",
+            "email": "innocapsule@gmail.com",
+            "logo": {
+              "@type": "ImageObject",
+              "url": "https://innocapsule.in/brand/innocapsule-icon-square.png",
+              "width": 1024,
+              "height": 1024
+            },
+            "image": "https://innocapsule.in/og-image.png",
+            "founder": [
+              { "@id": "https://innocapsule.in/#srinivas-gorkal" },
+              { "@id": "https://innocapsule.in/#manikanta-reddy" }
+            ],
+            "contactPoint": {
+              "@type": "ContactPoint",
+              "contactType": "customer support",
+              "email": "innocapsule@gmail.com",
+              "availableLanguage": ["English", "Telugu", "Kannada", "Hindi"]
+            },
+            "sameAs": [
+              "https://github.com/srinivas-19-19",
+              "https://github.com/mani-reddy-02",
+              "https://linkedin.com/in/gorkal-srinivasulu",
+              "https://linkedin.com/in/manikanta-reddy-926b2837b"
+            ]
+          },
+          {
+            "@type": "WebSite",
+            "@id": "https://innocapsule.in/#website",
+            "name": "InnoCapsule",
+            "url": "https://innocapsule.in/",
+            "inLanguage": "en",
+            "publisher": { "@id": "https://innocapsule.in/#organization" }
+          },
+          {
+            "@type": "WebPage",
+            "@id": "https://innocapsule.in/#webpage",
+            "url": "https://innocapsule.in/",
+            "name": "InnoCapsule — AI Systems, Full-Stack Web & Product Studio",
+            "description": "InnoCapsule builds scalable full-stack web platforms, AI agents, and custom digital products. Explore MediQuee, Mantralayam Stays, and our engineering team.",
+            "inLanguage": "en",
+            "isPartOf": { "@id": "https://innocapsule.in/#website" },
+            "about": { "@id": "https://innocapsule.in/#organization" },
+            "primaryImageOfPage": {
+              "@type": "ImageObject",
+              "url": "https://innocapsule.in/og-image.png",
+              "width": 1200,
+              "height": 630
+            }
+          },
+          {
+            "@type": "Person",
+            "@id": "https://innocapsule.in/#srinivas-gorkal",
+            "name": "Srinivasulu Gorkal",
+            "alternateName": "Srinivas Gorkal",
+            "jobTitle": "Founder & Lead Engineer",
+            "email": "gorkalsreenu10@gmail.com",
+            "worksFor": { "@id": "https://innocapsule.in/#organization" },
+            "image": "https://innocapsule.in/team/founder.webp",
+            "sameAs": [
+              "https://github.com/srinivas-19-19",
+              "https://linkedin.com/in/gorkal-srinivasulu"
+            ]
+          },
+          {
+            "@type": "Person",
+            "@id": "https://innocapsule.in/#manikanta-reddy",
+            "name": "Manikanta Reddy Kuruva",
+            "jobTitle": "Full-Stack Developer & AI Enthusiast",
+            "email": "manikanta79977@gmail.com",
+            "worksFor": { "@id": "https://innocapsule.in/#organization" },
+            "image": "https://innocapsule.in/team/co-founder.webp",
+            "sameAs": [
+              "https://github.com/mani-reddy-02",
+              "https://linkedin.com/in/manikanta-reddy-926b2837b"
+            ]
+          },
+          {
+            "@type": "SoftwareApplication",
+            "name": "Mantralayam Stays",
+            "applicationCategory": "BusinessApplication",
+            "operatingSystem": "Web",
+            "description": "Localized accommodation and digital booking ecosystem for seamless room discovery and real-time reservation handling.",
+            "creator": { "@id": "https://innocapsule.in/#organization" }
+          },
+          {
+            "@type": "SoftwareApplication",
+            "name": "MediQuee",
+            "applicationCategory": "HealthApplication",
+            "operatingSystem": "Web",
+            "description": "Intelligent clinical workflow and healthcare data orchestration platform connecting patients with hospitals, doctors, and labs.",
+            "creator": { "@id": "https://innocapsule.in/#organization" }
+          },
+          {
+            "@type": "SoftwareApplication",
+            "name": "BoardVerse AI",
+            "applicationCategory": "DeveloperApplication",
+            "operatingSystem": "Web",
+            "description": "WebGL spatial canvas application integrating generative context graphs and CRDT real-time collaboration tools.",
+            "creator": { "@id": "https://innocapsule.in/#organization" }
+          },
+          {
+            "@type": "SoftwareApplication",
+            "name": "DParcels",
+            "applicationCategory": "BusinessApplication",
+            "operatingSystem": "Web",
+            "description": "High-throughput logistics intelligence platform designed to calculate real-time autonomous parcel routing.",
+            "creator": { "@id": "https://innocapsule.in/#organization" }
+          }
+        ]
+      }
+    </script>
+  <script type="module" crossorigin src="/Innocapsule_portfolio/assets/index-CKqzin7P.js"></script>
+  <link rel="stylesheet" crossorigin href="/Innocapsule_portfolio/assets/index-BxLZpDd5.css">
+</head>
+
+<body
+  class="bg-[#F8F9FA] dark:bg-[#090B0E] text-[#111827] dark:text-[#F3F4F6] antialiased selection:bg-[#FF4500]/20 selection:text-[#FF4500] overflow-x-hidden min-h-screen transition-colors duration-300">
+  <div id="root"></div>
+  <noscript>
+    <div style="max-width:860px;margin:48px auto;padding:0 24px;font-family:sans-serif;line-height:1.6;">
+      <h2>InnoCapsule — AI Systems, Full-Stack Web &amp; Product Studio</h2>
+      <p>InnoCapsule is a technology startup turning ambitious ideas into reliable digital products, intelligent AI
+        systems, and scalable software.</p>
+      <h3>Core Capabilities</h3>
+      <ul>
+        <li>Full-Stack Web &amp; Mobile Development (React, TypeScript, Next.js, Flutter, Node.js, FastAPI, PHP,
+          PostgreSQL)</li>
+        <li>Intelligent Systems &amp; AI Agents (Machine Learning, CNN, NLP, Generative AI)</li>
+        <li>Cloud Systems, APIs &amp; Scalable Product Architecture</li>
+      </ul>
+      <h3>Selected Work</h3>
+      <ul>
+        <li><strong>Mantralayam Stays</strong>: Localized accommodation and digital booking engine for real-time room
+          discovery and reservations.</li>
+        <li><strong>MediQuee</strong>: Healthcare workflow and data orchestration platform connecting patients with
+          hospitals and diagnostic labs.</li>
+        <li><strong>BoardVerse AI</strong>: Spatial canvas integrating generative context graphs and CRDT real-time
+          collaboration.</li>
+        <li><strong>DParcels</strong>: Real-time parcel delivery and logistics routing intelligence platform.</li>
+      </ul>
+      <h3>Founding Team</h3>
+      <ul>
+        <li><strong>Srinivasulu Gorkal</strong> — Founder &amp; Lead Engineer</li>
+        <li><strong>Manikanta Reddy Kuruva</strong> — Full-Stack Developer &amp; AI Enthusiast</li>
+      </ul>
+      <h3>Contact</h3>
+      <p>Email: <a href="mailto:innocapsule@gmail.com">innocapsule@gmail.com</a></p>
+    </div>
+  </noscript>
+</body>
+
 </html>

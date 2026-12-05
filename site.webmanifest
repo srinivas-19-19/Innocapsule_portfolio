@@ -1,0 +1,22 @@
+{
+  "name": "InnoCapsule — Software, Web & AI Engineering Studio",
+  "short_name": "InnoCapsule",
+  "description": "InnoCapsule builds modern digital products, AI systems, full-stack web platforms, and mobile applications.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#090B0E",
+  "theme_color": "#FF4500",
+  "icons": [
+    {
+      "src": "/favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml"
+    },
+    {
+      "src": "/brand/innocapsule-icon-square.png",
+      "sizes": "1024x1024",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
