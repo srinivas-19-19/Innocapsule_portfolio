@@ -5,7 +5,7 @@ import { Mail, Copy, Check, ArrowUpRight, Send, X, ExternalLink, Monitor } from 
 export const Contact: React.FC = () => {
   const [copied, setCopied] = useState(false)
   const [isModalOpen, setIsModalOpen] = useState(false)
-  const contactEmail = 'innocapsule@gmail.com'
+  const contactEmail = 'info@innocapsule.in'
 
   const emailSubject = encodeURIComponent('Innocapsule Project Inquiry')
   const emailBody = encodeURIComponent('Hi InnoCapsule Team,\n\nI would like to discuss a project with you.\n\nBest regards,')
