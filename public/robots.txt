@@ -1,0 +1,25 @@
+# InnoCapsule Robots Policy (RFC 9309)
+# Search engines & AI search citability crawlers allowed for full brand & product discovery
+
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: Applebot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: *
+Allow: /
+
+Sitemap: https://innocapsule.in/sitemap.xml

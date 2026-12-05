@@ -60,8 +60,8 @@ export const developersData: Record<'founder' | 'co-founder', DeveloperProfile> 
     name: 'Srinivas Gorkal',
     signatureName: 'Srinivas Gorkal',
     role: 'Computer Science Engineering Student & Developer',
-    avatar: `${cleanBase}team/founder-3d.jpg`,
-    fallbackAvatar: `${cleanBase}team/founder.png`,
+    avatar: `${cleanBase}team/founder-3d.webp`,
+    fallbackAvatar: `${cleanBase}team/founder.webp`,
     badgeText: 'Srinivas Gorkal',
     bio: 'Enthusiastic and self-motivated Computer Science Engineering student with a strong foundation in software development, web technologies, mobile apps, and programming. Passionate about building innovative, scalable, and user-centric applications.',
     quote: 'Passionate about building innovative, scalable applications',
@@ -120,28 +120,28 @@ export const developersData: Record<'founder' | 'co-founder', DeveloperProfile> 
         title: 'Human Emotion Detection (CNN)',
         description: 'Deep learning model to recognize human facial emotions from images using CNN, OpenCV, and TensorFlow with preprocessing.',
         tags: ['Python', 'OpenCV', 'TensorFlow', 'CNN'],
-        image: `${cleanBase}projects/emotion-detection.jpg`,
+        image: `${cleanBase}projects/emotion-detection.webp`,
       },
       {
         id: 'hotel-reservation',
         title: 'Multi-Property Hotel Reservation System',
         description: 'Comprehensive web-based platform for managing multiple accommodation providers, secure user authentication, and bookings.',
         tags: ['PHP', 'MySQL', 'HTML5', 'CSS3', 'JavaScript'],
-        image: `${cleanBase}projects/hotel-reservation.jpg`,
+        image: `${cleanBase}projects/hotel-reservation.webp`,
       },
       {
         id: 'smart-attendance',
         title: 'Smart Attendance Management Application',
         description: 'Cross-platform mobile application with Flutter and Cloud Firestore for real-time digital attendance tracking and authentication.',
         tags: ['Flutter', 'Dart', 'Firebase', 'Cloud Firestore'],
-        image: `${cleanBase}projects/smart-attendance.jpg`,
+        image: `${cleanBase}projects/smart-attendance.webp`,
       },
       {
         id: 'edusync-ai',
         title: 'EduSyncAI – AI-Powered Chrome Extension',
         description: 'AI-powered Chrome extension to improve student learning, academic productivity, and provide intelligent learning support.',
         tags: ['JavaScript', 'HTML5', 'CSS3', 'AI APIs'],
-        image: `${cleanBase}projects/edusync-ai.jpg`,
+        image: `${cleanBase}projects/edusync-ai.webp`,
       },
     ],
     experience: [
@@ -173,8 +173,8 @@ export const developersData: Record<'founder' | 'co-founder', DeveloperProfile> 
     name: 'Manikanta Reddy Kuruva',
     signatureName: 'Manikanta Reddy',
     role: 'Computer Science Engineering Student | Full-Stack Developer | AI Enthusiast',
-    avatar: `${cleanBase}team/co-founder-3d.jpg`,
-    fallbackAvatar: `${cleanBase}team/co-founder.jpg`,
+    avatar: `${cleanBase}team/co-founder-3d.webp`,
+    fallbackAvatar: `${cleanBase}team/co-founder.webp`,
     badgeText: 'Manikanta Reddy Kuruva',
     bio: 'Computer Science Engineering student with a Diploma in Computer Engineering (92.17%) and hands-on experience in full-stack web development, AI-driven applications, database systems, and real-world software projects. Passionate about software engineering, Machine Learning, Generative AI, and AI Agents.',
     quote: 'Exploring opportunities in Computer Science to build efficient, innovative projects',
@@ -194,7 +194,7 @@ export const developersData: Record<'founder' | 'co-founder', DeveloperProfile> 
       github: 'https://github.com/mani-reddy-02',
       linkedin: 'https://linkedin.com/in/manikanta-reddy-926b2837b',
       twitter: 'https://twitter.com',
-      website: 'https://innocapsule.com',
+      website: 'https://innocapsule.in',
     },
     about: {
       bio: 'Experienced in developing web platforms using React.js, Node.js, Express.js, PHP, MySQL, PostgreSQL, and modern dev tools. Built healthcare (MediQuee), room booking, logistics (dParcels), career-tech (EmpowerPath), and biometric ATM security platforms with hands-on experience in frontend engineering, backend integration, and AI Agents.',
@@ -237,7 +237,7 @@ export const developersData: Record<'founder' | 'co-founder', DeveloperProfile> 
         description:
           'Comprehensive healthcare platform connecting patients with hospitals, doctors, and laboratories. Features OP appointments, video consultations, and MediQuee AI chatbot.',
         tags: ['React.js', 'Supabase', 'PostgreSQL', 'AI Chatbot'],
-        image: `${cleanBase}projects/mediquee.jpg`,
+        image: `${cleanBase}projects/mediquee.webp`,
       },
       {
         id: 'mantralayam-rooms',
@@ -245,7 +245,7 @@ export const developersData: Record<'founder' | 'co-founder', DeveloperProfile> 
         description:
           'Web-based accommodation booking platform for discovering and booking rooms. Features real-time room availability, date validation, and admin workflows.',
         tags: ['PHP', 'MySQL', 'Bootstrap', 'JavaScript', 'AJAX'],
-        image: `${cleanBase}projects/hotel-reservation.jpg`,
+        image: `${cleanBase}projects/hotel-reservation.webp`,
       },
       {
         id: 'dparcels',
@@ -253,7 +253,7 @@ export const developersData: Record<'founder' | 'co-founder', DeveloperProfile> 
         description:
           'Real-time parcel delivery platform designed for logistics operations, integrating AI Agent support and an intelligent customer assistance chatbot.',
         tags: ['Web Technologies', 'AI Agents', 'Chatbot', 'Git/GitHub'],
-        image: `${cleanBase}projects/smart-attendance.jpg`,
+        image: `${cleanBase}projects/smart-attendance.webp`,
       },
       {
         id: 'empowerpath',
@@ -261,7 +261,7 @@ export const developersData: Record<'founder' | 'co-founder', DeveloperProfile> 
         description:
           'AI-driven platform for students, job seekers, and aspiring entrepreneurs with career guidance, resume feedback, mock interviews, and opportunity matching.',
         tags: ['Python', 'Generative AI', 'AI Agents', 'Machine Learning'],
-        image: `${cleanBase}projects/edusync-ai.jpg`,
+        image: `${cleanBase}projects/edusync-ai.webp`,
       },
       {
         id: 'atm-facial-rec',
@@ -269,7 +269,7 @@ export const developersData: Record<'founder' | 'co-founder', DeveloperProfile> 
         description:
           'Biometric ATM security system using facial and iris recognition for identity verification as an advanced security layer. Led a 6-member team.',
         tags: ['Java', 'XML', 'MySQL', 'Android Studio'],
-        image: `${cleanBase}projects/cyber-firewall.jpg`,
+        image: `${cleanBase}projects/cyber-firewall.webp`,
       },
     ],
     experience: [

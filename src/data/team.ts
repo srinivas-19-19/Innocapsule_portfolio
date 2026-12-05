@@ -19,7 +19,7 @@ export const teamMembers: TeamMember[] = [
     role: 'Founder & Lead Engineer',
     subtitle: 'Founder & Lead Engineer',
     badgeText: '// VERIFIED',
-    image: `${cleanBase}team/founder.png`,
+    image: `${cleanBase}team/founder.webp`,
     description:
       'I engineer high-performance digital products and intelligent architectures from first principles. Passionate about solving complex real-world challenges using clean code, intuitive UX, and scalable full-stack platforms.',
     verified: true,
@@ -30,7 +30,7 @@ export const teamMembers: TeamMember[] = [
     role: 'Full-Stack Developer & AI Enthusiast',
     subtitle: 'Full-Stack Developer & AI Enthusiast',
     badgeText: 'Manikanta Reddy Kuruva',
-    image: `${cleanBase}team/co-founder.jpg`,
+    image: `${cleanBase}team/co-founder.webp`,
     description:
       'Computer Science Engineering student with a Diploma in Computer Engineering (92.17%) and hands-on experience in full-stack web development, AI-driven applications, database systems, and real-world software platforms.',
     verified: false,

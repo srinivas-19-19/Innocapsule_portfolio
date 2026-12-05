@@ -71,9 +71,9 @@ export const About: React.FC = () => {
                   <span className="text-[11px] font-mono-tech text-[#FF4500] font-semibold">
                     01 // THINK
                   </span>
-                  <h4 className="text-sm font-bold text-neutral-900 dark:text-white leading-snug">
+                  <h3 className="text-sm font-bold text-neutral-900 dark:text-white leading-snug">
                     Start with the problem.
-                  </h4>
+                  </h3>
                   <p className="text-xs text-neutral-500 dark:text-neutral-400 leading-relaxed">
                     Understand the people, context, and outcome before writing the first line of code.
                   </p>
@@ -84,9 +84,9 @@ export const About: React.FC = () => {
                   <span className="text-[11px] font-mono-tech text-[#FF4500] font-semibold">
                     02 // BUILD
                   </span>
-                  <h4 className="text-sm font-bold text-neutral-900 dark:text-white leading-snug">
+                  <h3 className="text-sm font-bold text-neutral-900 dark:text-white leading-snug">
                     Engineer the foundation.
-                  </h4>
+                  </h3>
                   <p className="text-xs text-neutral-500 dark:text-neutral-400 leading-relaxed">
                     Build clean, reliable systems designed for real-world use—not just demonstrations.
                   </p>
@@ -97,9 +97,9 @@ export const About: React.FC = () => {
                   <span className="text-[11px] font-mono-tech text-[#FF4500] font-semibold">
                     03 // EVOLVE
                   </span>
-                  <h4 className="text-sm font-bold text-neutral-900 dark:text-white leading-snug">
+                  <h3 className="text-sm font-bold text-neutral-900 dark:text-white leading-snug">
                     Keep moving forward.
-                  </h4>
+                  </h3>
                   <p className="text-xs text-neutral-500 dark:text-neutral-400 leading-relaxed">
                     Technology changes quickly, so every product should be ready to adapt, improve, and scale.
                   </p>

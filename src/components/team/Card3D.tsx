@@ -32,9 +32,12 @@ export const Card3D: React.FC<Card3DProps> = ({ member, onOpenDeveloper }) => {
         <div className="w-28 h-28 sm:w-32 sm:h-32 rounded-full p-1 bg-white dark:bg-[#0A0E17] shadow-xl ring-1 ring-black/5 dark:ring-white/10 group-hover:ring-[#FF4500]/50 transition-all duration-300">
           <img
             src={member.image}
-            alt={member.name}
+            alt={`${member.name} — ${member.role} at InnoCapsule`}
+            width={128}
+            height={128}
             className="w-full h-full rounded-full object-cover object-[50%_18%] group-hover:scale-105 transition-transform duration-500"
             loading="lazy"
+            decoding="async"
           />
         </div>
       </div>

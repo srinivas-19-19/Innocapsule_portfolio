@@ -241,7 +241,11 @@ export const DeveloperShowcase: React.FC<DeveloperShowcaseProps> = ({
                   <div className="relative w-56 h-56 sm:w-64 sm:h-64 md:w-72 md:h-72 rounded-3xl overflow-hidden bg-gradient-to-b from-white/30 to-black/5 dark:from-white/10 dark:to-black/30 border border-black/[0.08] dark:border-white/[0.1] shadow-2xl">
                     <img
                       src={dev.avatar}
-                      alt={dev.name}
+                      alt={`${dev.name} — ${dev.role} at InnoCapsule`}
+                      width={288}
+                      height={288}
+                      fetchPriority="high"
+                      decoding="async"
                       onError={(e) => {
                         // Fallback to original image if 3D not found
                         const target = e.target as HTMLImageElement
@@ -355,9 +359,9 @@ export const DeveloperShowcase: React.FC<DeveloperShowcaseProps> = ({
                   <div className="w-7 h-7 rounded-lg bg-[#FF4500]/10 flex items-center justify-center text-[#FF4500]">
                     <User className="w-4 h-4" />
                   </div>
-                  <h3 className="font-bold text-sm text-neutral-900 dark:text-white">
+                  <h2 className="font-bold text-sm text-neutral-900 dark:text-white">
                     About Me
-                  </h3>
+                  </h2>
                 </div>
 
                 <p className="text-xs text-neutral-600 dark:text-neutral-400 leading-relaxed mb-6">
@@ -406,9 +410,9 @@ export const DeveloperShowcase: React.FC<DeveloperShowcaseProps> = ({
                     <div className="w-7 h-7 rounded-lg bg-[#FF4500]/10 flex items-center justify-center text-[#FF4500]">
                       <Sparkles className="w-4 h-4" />
                     </div>
-                    <h3 className="font-bold text-sm text-neutral-900 dark:text-white">
+                    <h2 className="font-bold text-sm text-neutral-900 dark:text-white">
                       My Skills
-                    </h3>
+                    </h2>
                   </div>
                   <span className="text-[10px] text-neutral-400">Always learning</span>
                 </div>
@@ -432,9 +436,9 @@ export const DeveloperShowcase: React.FC<DeveloperShowcaseProps> = ({
                     <div className="w-7 h-7 rounded-lg bg-[#FF4500]/10 flex items-center justify-center text-[#FF4500]">
                       <Briefcase className="w-4 h-4" />
                     </div>
-                    <h3 className="font-bold text-sm text-neutral-900 dark:text-white">
+                    <h2 className="font-bold text-sm text-neutral-900 dark:text-white">
                       Services I Offer
-                    </h3>
+                    </h2>
                   </div>
                   <span className="text-[10px] text-neutral-400">End-to-end solutions</span>
                 </div>
@@ -460,9 +464,9 @@ export const DeveloperShowcase: React.FC<DeveloperShowcaseProps> = ({
                     <div className="w-7 h-7 rounded-lg bg-[#FF4500]/10 flex items-center justify-center text-[#FF4500]">
                       <FolderGit2 className="w-4 h-4" />
                     </div>
-                    <h3 className="font-bold text-sm text-neutral-900 dark:text-white">
+                    <h2 className="font-bold text-sm text-neutral-900 dark:text-white">
                       Featured Projects
-                    </h3>
+                    </h2>
                   </div>
                   <a
                     href="#work"
@@ -483,7 +487,11 @@ export const DeveloperShowcase: React.FC<DeveloperShowcaseProps> = ({
                       <div className="w-16 h-16 rounded-xl overflow-hidden bg-neutral-100 dark:bg-neutral-800 shrink-0 border border-black/[0.08] dark:border-white/[0.1] relative flex items-center justify-center">
                         <img
                           src={project.image}
-                          alt={project.title}
+                          alt={`${project.title} user interface preview`}
+                          width={64}
+                          height={64}
+                          loading="lazy"
+                          decoding="async"
                           onError={(e) => {
                             const target = e.target as HTMLImageElement
                             target.style.display = 'none'
@@ -494,9 +502,9 @@ export const DeveloperShowcase: React.FC<DeveloperShowcaseProps> = ({
                       </div>
 
                       <div className="flex-1 min-w-0">
-                        <h4 className="font-bold text-xs text-neutral-900 dark:text-white truncate group-hover:text-[#FF4500] transition-colors">
+                        <h3 className="font-bold text-xs text-neutral-900 dark:text-white truncate group-hover:text-[#FF4500] transition-colors">
                           {project.title}
-                        </h4>
+                        </h3>
                         <p className="text-[11px] text-neutral-500 dark:text-neutral-400 line-clamp-2 mt-0.5">
                           {project.description}
                         </p>
@@ -525,9 +533,9 @@ export const DeveloperShowcase: React.FC<DeveloperShowcaseProps> = ({
                   <div className="w-7 h-7 rounded-lg bg-[#FF4500]/10 flex items-center justify-center text-[#FF4500]">
                     <Briefcase className="w-4 h-4" />
                   </div>
-                  <h3 className="font-bold text-sm text-neutral-900 dark:text-white">
+                  <h2 className="font-bold text-sm text-neutral-900 dark:text-white">
                     Experience
-                  </h3>
+                  </h2>
                 </div>
 
                 <div className="space-y-3.5 relative before:absolute before:inset-0 before:left-2 before:w-0.5 before:bg-black/[0.06] dark:before:bg-white/[0.08]">
@@ -558,9 +566,9 @@ export const DeveloperShowcase: React.FC<DeveloperShowcaseProps> = ({
                     <Send className="w-4 h-4" />
                   </div>
                   <div>
-                    <h4 className="font-bold text-xs text-white group-hover:text-[#FF4500] transition-colors">
+                    <h3 className="font-bold text-xs text-white group-hover:text-[#FF4500] transition-colors">
                       Let's Work Together
-                    </h4>
+                    </h3>
                     <p className="text-[11px] text-neutral-400 mt-0.5">
                       Have a project in mind? Let's discuss!
                     </p>

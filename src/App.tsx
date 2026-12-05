@@ -16,6 +16,7 @@ export const MainContent: React.FC = () => {
   const [currentView, setCurrentView] = useState<'home' | 'developers'>(() => {
     if (typeof window !== 'undefined') {
       if (
+        window.location.pathname.includes('developers') ||
         window.location.hash.includes('developer') ||
         window.location.search.includes('view=developers')
       ) {
@@ -33,6 +34,37 @@ export const MainContent: React.FC = () => {
     }
     return 'founder'
   })
+
+  // Keep document title & meta tags synchronized for route-level SEO
+  React.useEffect(() => {
+    const isDevelopers = currentView === 'developers'
+    const isCoFounder = selectedDeveloper === 'co-founder'
+
+    document.title = isDevelopers
+      ? isCoFounder
+        ? 'Manikanta Reddy Kuruva — Developer Profile | InnoCapsule'
+        : 'Srinivasulu Gorkal — Founder & Developer Profile | InnoCapsule'
+      : 'InnoCapsule — AI Systems, Full-Stack Web & Product Studio'
+
+    const descEl = document.querySelector('meta[name="description"]')
+    if (descEl) {
+      descEl.setAttribute(
+        'content',
+        isDevelopers
+          ? isCoFounder
+            ? 'Explore Manikanta Reddy Kuruva’s full-stack and AI engineering portfolio, technical skills, projects, and downloadable CV at InnoCapsule.'
+            : 'Explore Srinivasulu Gorkal’s engineering portfolio, Flutter, web, and machine learning projects, and downloadable CV at InnoCapsule.'
+          : 'InnoCapsule builds scalable full-stack web platforms, AI agents, and custom digital products. Explore MediQuee, Mantralayam Stays, and our engineering team.'
+      )
+    }
+
+    const canonicalEl = document.querySelector('link[rel="canonical"]')
+    if (canonicalEl && window.location.pathname === '/developers') {
+      canonicalEl.setAttribute('href', 'https://innocapsule.in/developers')
+    } else if (canonicalEl) {
+      canonicalEl.setAttribute('href', 'https://innocapsule.in/')
+    }
+  }, [currentView, selectedDeveloper])
 
   React.useEffect(() => {
     const handleHashChange = () => {

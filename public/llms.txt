@@ -1,0 +1,28 @@
+# InnoCapsule
+
+> Software, Web, Mobile & AI Engineering Startup — Ideas → Intelligence → Products.
+
+InnoCapsule is a technology startup engineering digital products, intelligent AI systems, and scalable full-stack platforms.
+
+## Primary Pages
+- [Home & Studio Overview](https://innocapsule.in/): Capabilities, selected work, founding team, and direct project inquiries.
+- [Engineering & Developer Profiles](https://innocapsule.in/developers): Detailed resumes, technical skills, projects, and downloadable CVs for Srinivasulu Gorkal and Manikanta Reddy Kuruva.
+
+## Core Capabilities
+- **Product Engineering**: Full-stack web and mobile applications using React, TypeScript, Next.js, Flutter, Node.js, FastAPI, PHP, PostgreSQL, and MySQL.
+- **Intelligent & Agentic Systems**: Machine Learning, Convolutional Neural Networks (CNN), NLP, Generative AI, and automated AI agent workflows.
+- **System Architecture & Infrastructure**: Cloud deployments, REST/WebSocket APIs, authentication, and relational database design.
+
+## Selected Projects
+- **Mantralayam Stays**: Localized accommodation and digital booking engine with real-time room inventory (React, TypeScript, Node.js, Tailwind CSS, PostgreSQL).
+- **MediQuee**: Healthcare data orchestration & patient-doctor workflow platform (React 19, TypeScript, Node.js, FastAPI, Supabase).
+- **BoardVerse AI**: WebGL spatial canvas integrating generative context graphs and CRDT real-time collaboration.
+- **DParcels**: High-throughput real-time parcel logistics and routing intelligence platform.
+
+## Founding Team
+- **Srinivasulu Gorkal** — Founder & Lead Engineer (`gorkalsreenu10@gmail.com`)
+- **Manikanta Reddy Kuruva** — Full-Stack Developer & AI Enthusiast (`manikanta79977@gmail.com`)
+
+## Contact
+- Website: https://innocapsule.in/
+- Email: info@innocapsule.in / innocapsule@gmail.com
