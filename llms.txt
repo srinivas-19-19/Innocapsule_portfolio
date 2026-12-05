@@ -5,8 +5,8 @@
 InnoCapsule is a technology startup engineering digital products, intelligent AI systems, and scalable full-stack platforms.
 
 ## Primary Pages
-- [Home & Studio Overview](https://innocapsule.in/): Capabilities, selected work, founding team, and direct project inquiries.
-- [Engineering & Developer Profiles](https://innocapsule.in/developers): Detailed resumes, technical skills, projects, and downloadable CVs for Srinivasulu Gorkal and Manikanta Reddy Kuruva.
+- [Home & Studio Overview](https://www.innocapsule.in/): Capabilities, selected work, founding team, and direct project inquiries.
+- [Engineering & Developer Profiles](https://www.innocapsule.in/developers): Detailed resumes, technical skills, projects, and downloadable CVs for Srinivasulu Gorkal and Manikanta Reddy Kuruva.
 
 ## Core Capabilities
 - **Product Engineering**: Full-stack web and mobile applications using React, TypeScript, Next.js, Flutter, Node.js, FastAPI, PHP, PostgreSQL, and MySQL.
@@ -24,5 +24,5 @@ InnoCapsule is a technology startup engineering digital products, intelligent AI
 - **Manikanta Reddy Kuruva** — Full-Stack Developer & AI Enthusiast (`manikanta79977@gmail.com`)
 
 ## Contact
-- Website: https://innocapsule.in/
-- Email: info@innocapsule.in / innocapsule@gmail.com
+- Website: https://www.innocapsule.in/
+- Email: info@innocapsule.in
