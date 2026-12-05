@@ -22,4 +22,4 @@ Allow: /
 User-agent: *
 Allow: /
 
-Sitemap: https://innocapsule.in/sitemap.xml
+Sitemap: https://www.innocapsule.in/sitemap.xml

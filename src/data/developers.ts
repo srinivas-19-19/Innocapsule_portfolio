@@ -194,7 +194,7 @@ export const developersData: Record<'founder' | 'co-founder', DeveloperProfile> 
       github: 'https://github.com/mani-reddy-02',
       linkedin: 'https://linkedin.com/in/manikanta-reddy-926b2837b',
       twitter: 'https://twitter.com',
-      website: 'https://innocapsule.in',
+      website: 'https://www.innocapsule.in',
     },
     about: {
       bio: 'Experienced in developing web platforms using React.js, Node.js, Express.js, PHP, MySQL, PostgreSQL, and modern dev tools. Built healthcare (MediQuee), room booking, logistics (dParcels), career-tech (EmpowerPath), and biometric ATM security platforms with hands-on experience in frontend engineering, backend integration, and AI Agents.',

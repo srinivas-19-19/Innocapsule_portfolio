@@ -60,9 +60,9 @@ export const MainContent: React.FC = () => {
 
     const canonicalEl = document.querySelector('link[rel="canonical"]')
     if (canonicalEl && window.location.pathname === '/developers') {
-      canonicalEl.setAttribute('href', 'https://innocapsule.in/developers')
+      canonicalEl.setAttribute('href', 'https://www.innocapsule.in/developers')
     } else if (canonicalEl) {
-      canonicalEl.setAttribute('href', 'https://innocapsule.in/')
+      canonicalEl.setAttribute('href', 'https://www.innocapsule.in/')
     }
   }, [currentView, selectedDeveloper])
 
