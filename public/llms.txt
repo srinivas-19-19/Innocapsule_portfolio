@@ -6,6 +6,7 @@ InnoCapsule is a technology startup engineering digital products, intelligent AI
 
 ## Primary Pages
 - [Home & Studio Overview](https://www.innocapsule.in/): Capabilities, selected work, founding team, and direct project inquiries.
+- [Internship Portal](https://www.innocapsule.in/internships): Structured, zero-fee software engineering, AI/ML, Flutter, and UI/UX internship tracks aligned with AICTE guidelines.
 - [Engineering & Developer Profiles](https://www.innocapsule.in/developers): Detailed resumes, technical skills, projects, and downloadable CVs for Srinivasulu Gorkal and Manikanta Reddy Kuruva.
 
 ## Core Capabilities

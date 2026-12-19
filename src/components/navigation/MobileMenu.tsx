@@ -1,14 +1,17 @@
 import React from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
-import { X, ArrowRight, Home, Info, Sparkles, FolderGit2, Users, Code2, Mail } from 'lucide-react'
+import { X, ArrowRight, Home, Info, Sparkles, FolderGit2, Users, Code2, GraduationCap, Mail } from 'lucide-react'
 import { BrandMark } from '../ui/BrandMark'
 import { ThemeToggle } from '../ui/ThemeToggle'
 
 interface MobileMenuProps {
   isOpen: boolean
   onClose: () => void
-  currentView?: 'home' | 'developers'
-  onSelectView?: (view: 'home' | 'developers', developer?: 'founder' | 'co-founder') => void
+  currentView?: 'home' | 'developers' | 'internships'
+  onSelectView?: (
+    view: 'home' | 'developers' | 'internships',
+    developer?: 'founder' | 'co-founder'
+  ) => void
 }
 
 export const MobileMenu: React.FC<MobileMenuProps> = ({
@@ -23,19 +26,20 @@ export const MobileMenu: React.FC<MobileMenuProps> = ({
     { label: 'Services', href: '#capabilities', icon: Sparkles, view: 'home' as const },
     { label: 'Projects', href: '#work', icon: FolderGit2, view: 'home' as const },
     { label: 'Team', href: '#team', icon: Users, view: 'home' as const },
-    { label: 'Developers', href: '#developers', icon: Code2, view: 'developers' as const },
+    { label: 'Developers', href: '/developers', icon: Code2, view: 'developers' as const },
+    { label: 'Internships', href: '/internships', icon: GraduationCap, view: 'internships' as const },
     { label: 'Contact', href: '#contact', icon: Mail, view: 'home' as const },
   ]
 
   const handleItemClick = (item: (typeof navItems)[0]) => {
     onClose()
-    if (item.view === 'developers') {
+    if (item.view === 'developers' || item.view === 'internships') {
       if (onSelectView) {
-        onSelectView('developers')
+        onSelectView(item.view)
       }
       window.scrollTo({ top: 0, behavior: 'smooth' })
     } else {
-      if (currentView === 'developers' && onSelectView) {
+      if (currentView !== 'home' && onSelectView) {
         onSelectView('home')
       }
       setTimeout(() => {
@@ -80,7 +84,9 @@ export const MobileMenu: React.FC<MobileMenuProps> = ({
           <div className="flex flex-col gap-4 my-auto py-6">
             {navItems.map((item, idx) => {
               const Icon = item.icon
-              const isDevelopersActive = item.label === 'Developers' && currentView === 'developers'
+              const isDedicatedActive =
+                (item.view === 'developers' && currentView === 'developers') ||
+                (item.view === 'internships' && currentView === 'internships')
 
               return (
                 <motion.button
@@ -90,13 +96,13 @@ export const MobileMenu: React.FC<MobileMenuProps> = ({
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ delay: 0.04 * idx, duration: 0.25 }}
                   className={`text-xl font-bold transition-colors py-2 flex items-center justify-between group rounded-xl px-3 ${
-                    isDevelopersActive
+                    isDedicatedActive
                       ? 'bg-[#FF4500] text-white shadow-md shadow-[#FF4500]/30'
                       : 'text-neutral-800 dark:text-neutral-200 hover:text-[#FF4500]'
                   }`}
                 >
                   <span className="flex items-center gap-3">
-                    <Icon className="w-5 h-5 text-[#FF4500]" />
+                    <Icon className={`w-5 h-5 ${isDedicatedActive ? 'text-white' : 'text-[#FF4500]'}`} />
                     <span>{item.label}</span>
                   </span>
                   <ArrowRight className="w-4 h-4 opacity-50 group-hover:opacity-100 group-hover:translate-x-1 transition-all" />

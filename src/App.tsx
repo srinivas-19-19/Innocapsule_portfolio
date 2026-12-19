@@ -6,25 +6,32 @@ import { About } from './components/about/About'
 import { Capabilities } from './components/capabilities/Capabilities'
 import { FeaturedWork } from './components/projects/FeaturedWork'
 import { Leadership } from './components/team/Leadership'
+import { InternshipBanner } from './components/internships/InternshipBanner'
+import { InternshipPortal } from './components/internships/InternshipPortal'
 import { Contact } from './components/contact/Contact'
 import { DeveloperShowcase } from './components/developers/DeveloperShowcase'
 import { BrandMark } from './components/ui/BrandMark'
 import { siteConfig } from './data/site'
-import { Mail, ArrowUp } from 'lucide-react'
+import { Mail, ArrowUp, GraduationCap } from 'lucide-react'
+
+type ActiveView = 'home' | 'developers' | 'internships'
+
+const detectInitialView = (): ActiveView => {
+  if (typeof window === 'undefined') return 'home'
+  const path = window.location.pathname
+  const hash = window.location.hash
+  const search = window.location.search
+  if (path.includes('internships') || hash.includes('internship') || search.includes('view=internships')) {
+    return 'internships'
+  }
+  if (path.includes('developers') || hash.includes('developer') || search.includes('view=developers')) {
+    return 'developers'
+  }
+  return 'home'
+}
 
 export const MainContent: React.FC = () => {
-  const [currentView, setCurrentView] = useState<'home' | 'developers'>(() => {
-    if (typeof window !== 'undefined') {
-      if (
-        window.location.pathname.includes('developers') ||
-        window.location.hash.includes('developer') ||
-        window.location.search.includes('view=developers')
-      ) {
-        return 'developers'
-      }
-    }
-    return 'home'
-  })
+  const [currentView, setCurrentView] = useState<ActiveView>(detectInitialView)
 
   const [selectedDeveloper, setSelectedDeveloper] = useState<'founder' | 'co-founder'>(() => {
     if (typeof window !== 'undefined') {
@@ -35,12 +42,15 @@ export const MainContent: React.FC = () => {
     return 'founder'
   })
 
-  // Keep document title & meta tags synchronized for route-level SEO
+  // Keep document title, meta description & canonical synchronized for route-level SEO
   React.useEffect(() => {
+    const isInternships = currentView === 'internships'
     const isDevelopers = currentView === 'developers'
     const isCoFounder = selectedDeveloper === 'co-founder'
 
-    document.title = isDevelopers
+    document.title = isInternships
+      ? 'Internship Portal — Engineering & AI Internships | InnoCapsule'
+      : isDevelopers
       ? isCoFounder
         ? 'Manikanta Reddy Kuruva — Developer Profile | InnoCapsule'
         : 'Srinivasulu Gorkal — Founder & Developer Profile | InnoCapsule'
@@ -50,7 +60,9 @@ export const MainContent: React.FC = () => {
     if (descEl) {
       descEl.setAttribute(
         'content',
-        isDevelopers
+        isInternships
+          ? 'Apply for structured, zero-fee software engineering, full-stack web, Flutter mobile, and AI/ML internships at InnoCapsule aligned with AICTE guidelines.'
+          : isDevelopers
           ? isCoFounder
             ? 'Explore Manikanta Reddy Kuruva’s full-stack and AI engineering portfolio, technical skills, projects, and downloadable CV at InnoCapsule.'
             : 'Explore Srinivasulu Gorkal’s engineering portfolio, Flutter, web, and machine learning projects, and downloadable CV at InnoCapsule.'
@@ -59,17 +71,24 @@ export const MainContent: React.FC = () => {
     }
 
     const canonicalEl = document.querySelector('link[rel="canonical"]')
-    if (canonicalEl && window.location.pathname === '/developers') {
-      canonicalEl.setAttribute('href', 'https://www.innocapsule.in/developers')
-    } else if (canonicalEl) {
-      canonicalEl.setAttribute('href', 'https://www.innocapsule.in/')
+    if (canonicalEl) {
+      if (isInternships) {
+        canonicalEl.setAttribute('href', 'https://www.innocapsule.in/internships')
+      } else if (isDevelopers && window.location.pathname.includes('developers')) {
+        canonicalEl.setAttribute('href', 'https://www.innocapsule.in/developers')
+      } else {
+        canonicalEl.setAttribute('href', 'https://www.innocapsule.in/')
+      }
     }
   }, [currentView, selectedDeveloper])
 
   React.useEffect(() => {
-    const handleHashChange = () => {
+    const syncRoute = () => {
+      const path = window.location.pathname
       const hash = window.location.hash
-      if (hash.includes('developer')) {
+      if (path.includes('internships') || hash.includes('internship-portal') || hash === '#internships-portal') {
+        setCurrentView('internships')
+      } else if (path.includes('developers') || hash.includes('developer')) {
         setCurrentView('developers')
         if (hash.includes('co-founder') || hash.includes('friend')) {
           setSelectedDeveloper('co-founder')
@@ -80,29 +99,60 @@ export const MainContent: React.FC = () => {
         setCurrentView('home')
       }
     }
-    window.addEventListener('hashchange', handleHashChange)
-    return () => window.removeEventListener('hashchange', handleHashChange)
+    window.addEventListener('hashchange', syncRoute)
+    window.addEventListener('popstate', syncRoute)
+    return () => {
+      window.removeEventListener('hashchange', syncRoute)
+      window.removeEventListener('popstate', syncRoute)
+    }
   }, [])
 
+  const updateUrlForView = (view: ActiveView, developer?: 'founder' | 'co-founder') => {
+    const base = import.meta.env.BASE_URL || '/'
+    const isRootHosted = base === '/'
+    if (view === 'internships') {
+      if (isRootHosted) {
+        window.history.pushState({}, '', '/internships')
+      } else {
+        window.location.hash = '#internships-portal'
+      }
+    } else if (view === 'developers') {
+      if (isRootHosted) {
+        const hash = developer === 'co-founder' ? '#co-founder' : ''
+        window.history.pushState({}, '', `/developers${hash}`)
+      } else {
+        window.location.hash = developer === 'co-founder' ? '#developer-friend' : '#developers'
+      }
+    } else {
+      if (isRootHosted) {
+        window.history.pushState({}, '', '/')
+      } else {
+        window.location.hash = '#hero'
+      }
+    }
+  }
+
   const handleSelectView = (
-    view: 'home' | 'developers',
+    view: ActiveView,
     developer?: 'founder' | 'co-founder'
   ) => {
     setCurrentView(view)
     if (developer) {
       setSelectedDeveloper(developer)
     }
-    if (view === 'developers') {
-      window.location.hash = developer === 'co-founder' ? '#developer-friend' : '#developers'
-    } else {
-      window.location.hash = '#hero'
-    }
+    updateUrlForView(view, developer)
   }
 
   const handleOpenDeveloper = (id: 'founder' | 'co-founder') => {
     setSelectedDeveloper(id)
     setCurrentView('developers')
-    window.location.hash = id === 'co-founder' ? '#developer-friend' : '#developers'
+    updateUrlForView('developers', id)
+    window.scrollTo({ top: 0, behavior: 'smooth' })
+  }
+
+  const handleOpenInternshipPortal = () => {
+    setCurrentView('internships')
+    updateUrlForView('internships')
     window.scrollTo({ top: 0, behavior: 'smooth' })
   }
 
@@ -116,11 +166,20 @@ export const MainContent: React.FC = () => {
 
       {/* Main Dynamic View Content */}
       <main>
-        {currentView === 'developers' ? (
+        {currentView === 'internships' ? (
+          <InternshipPortal
+            onBackToHome={() => {
+              setCurrentView('home')
+              updateUrlForView('home')
+              window.scrollTo({ top: 0, behavior: 'smooth' })
+            }}
+          />
+        ) : currentView === 'developers' ? (
           <DeveloperShowcase
             initialDeveloper={selectedDeveloper}
             onBackToHome={() => {
               setCurrentView('home')
+              updateUrlForView('home')
               window.scrollTo({ top: 0, behavior: 'smooth' })
             }}
           />
@@ -141,7 +200,10 @@ export const MainContent: React.FC = () => {
             {/* 5. Leadership Core: 3D Interactive ID Cards with direct link to Developer Profiles */}
             <Leadership onOpenDeveloper={handleOpenDeveloper} />
 
-            {/* 6. Contact Transmission Section */}
+            {/* 6. Student Engineering Internship Portal Strip */}
+            <InternshipBanner onOpenPortal={handleOpenInternshipPortal} />
+
+            {/* 7. Contact Transmission Section */}
             <Contact />
           </>
         )}
@@ -159,8 +221,20 @@ export const MainContent: React.FC = () => {
             </span>
           </div>
 
-          {/* Direct Email Contact Link */}
-          <div className="flex items-center gap-2">
+          {/* Direct Email & Internship Portal Links */}
+          <div className="flex flex-wrap items-center justify-center gap-2.5">
+            <a
+              href="/internships"
+              onClick={(e) => {
+                e.preventDefault()
+                handleOpenInternshipPortal()
+              }}
+              className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#FF4500]/10 border border-[#FF4500]/25 text-[#FF4500] hover:bg-[#FF4500] hover:text-white transition-all text-xs font-mono-tech font-semibold"
+            >
+              <GraduationCap className="w-3.5 h-3.5" />
+              <span>Internship Portal</span>
+            </a>
+
             <a
               href="https://mail.google.com/mail/?view=cm&fs=1&to=info@innocapsule.in&su=Innocapsule%20Project%20Inquiry"
               target="_blank"
@@ -204,4 +278,3 @@ export const App: React.FC = () => {
 }
 
 export default App
-
