@@ -113,18 +113,22 @@ export const MobileMenu: React.FC<MobileMenuProps> = ({
 
           {/* Footer CTA in Mobile Drawer */}
           <div className="border-t border-black/[0.08] dark:border-white/10 pt-5 flex flex-col gap-3">
-            <button
-              onClick={() => {
+            <a
+              href="/internships"
+              onClick={(e) => {
+                e.preventDefault()
                 onClose()
                 if (onSelectView) {
-                  onSelectView('developers')
+                  onSelectView('internships')
                 }
+                window.scrollTo({ top: 0, behavior: 'smooth' })
               }}
               className="w-full py-3 rounded-full bg-[#FF4500] text-white font-bold text-sm shadow-lg shadow-[#FF4500]/25 flex items-center justify-center gap-2"
             >
-              <span>Hire Developer</span>
+              <GraduationCap className="w-4 h-4" />
+              <span>Open Internship Portal</span>
               <ArrowRight className="w-4 h-4" />
-            </button>
+            </a>
           </div>
         </motion.div>
       )}

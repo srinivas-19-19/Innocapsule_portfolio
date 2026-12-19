@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useId } from 'react'
 import { motion } from 'framer-motion'
 
 interface BrandMarkProps {
@@ -14,6 +14,12 @@ export const BrandMark: React.FC<BrandMarkProps> = ({
   withText = false,
   animate = true,
 }) => {
+  const uid = useId().replace(/:/g, '')
+  const charcoalId = `brandCharcoalGrad-${uid}`
+  const orangeId = `brandOrangeGrad-${uid}`
+  const arrowId = `brandArrowGrad-${uid}`
+  const glowId = `brandGlow-${uid}`
+
   // Capsule aspect ratio: width is ~2.35 * height
   const emblemWidth = Math.round(size * 2.2)
 
@@ -29,27 +35,27 @@ export const BrandMark: React.FC<BrandMarkProps> = ({
     >
       <defs>
         {/* Left Capsule Deep Charcoal / Dark Slate Gradient */}
-        <linearGradient id="brandCharcoalGrad" x1="0%" y1="100%" x2="100%" y2="0%">
+        <linearGradient id={charcoalId} x1="0%" y1="100%" x2="100%" y2="0%">
           <stop offset="0%" stopColor="#1E2430" />
           <stop offset="50%" stopColor="#2D3748" />
           <stop offset="100%" stopColor="#3E4C63" />
         </linearGradient>
 
         {/* Right Capsule Vibrant High-Tech Orange Gradient */}
-        <linearGradient id="brandOrangeGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+        <linearGradient id={orangeId} x1="0%" y1="0%" x2="100%" y2="100%">
           <stop offset="0%" stopColor="#FF6B35" />
           <stop offset="50%" stopColor="#FF4500" />
           <stop offset="100%" stopColor="#D83600" />
         </linearGradient>
 
         {/* Center Play Triangle Gradient */}
-        <linearGradient id="brandArrowGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+        <linearGradient id={arrowId} x1="0%" y1="0%" x2="100%" y2="0%">
           <stop offset="0%" stopColor="#FF5722" />
           <stop offset="100%" stopColor="#E64A19" />
         </linearGradient>
 
         {/* Subtle Ambient Glow */}
-        <filter id="brandGlow" x="-20%" y="-20%" width="140%" height="140%">
+        <filter id={glowId} x="-20%" y="-20%" width="140%" height="140%">
           <feGaussianBlur stdDeviation="2" result="blur" />
           <feMerge>
             <feMergeNode in="blur" />
@@ -64,7 +70,7 @@ export const BrandMark: React.FC<BrandMarkProps> = ({
       {/* LEFT HALF: Solid Charcoal Capsule Cap */}
       <path
         d="M 53,2 L 23,2 A 21,21 0 0,0 23,44 L 53,44 Z"
-        fill="url(#brandCharcoalGrad)"
+        fill={`url(#${charcoalId})`}
       />
 
       {/* Curved Gloss / Reflection Highlight on Top-Left Rim */}
@@ -79,7 +85,7 @@ export const BrandMark: React.FC<BrandMarkProps> = ({
       {/* RIGHT HALF: Orange Circuit Frame */}
       <path
         d="M 53,3.2 L 83,3.2 A 19.8,19.8 0 0,1 83,42.8 L 53,42.8"
-        stroke="url(#brandOrangeGrad)"
+        stroke={`url(#${orangeId})`}
         strokeWidth="2.4"
         fill="none"
         strokeLinecap="square"
@@ -89,7 +95,7 @@ export const BrandMark: React.FC<BrandMarkProps> = ({
       {/* Trace 1 (Top) */}
       <path
         d="M 53,11 L 78,11 L 84,7"
-        stroke="url(#brandOrangeGrad)"
+        stroke={`url(#${orangeId})`}
         strokeWidth="1.8"
         strokeLinecap="round"
         strokeLinejoin="round"
@@ -99,7 +105,7 @@ export const BrandMark: React.FC<BrandMarkProps> = ({
         cx="87.5"
         cy="7"
         r="2.2"
-        stroke="url(#brandOrangeGrad)"
+        stroke={`url(#${orangeId})`}
         strokeWidth="1.4"
         fill="#111827"
       />
@@ -107,7 +113,7 @@ export const BrandMark: React.FC<BrandMarkProps> = ({
       {/* Trace 2 (Upper Mid) */}
       <path
         d="M 53,18 L 65,18 L 70,14"
-        stroke="url(#brandOrangeGrad)"
+        stroke={`url(#${orangeId})`}
         strokeWidth="1.8"
         strokeLinecap="round"
         strokeLinejoin="round"
@@ -117,7 +123,7 @@ export const BrandMark: React.FC<BrandMarkProps> = ({
         cx="73"
         cy="14"
         r="2"
-        stroke="url(#brandOrangeGrad)"
+        stroke={`url(#${orangeId})`}
         strokeWidth="1.4"
         fill="#111827"
       />
@@ -125,8 +131,8 @@ export const BrandMark: React.FC<BrandMarkProps> = ({
       {/* Center Play/Arrow Triangle */}
       <motion.polygon
         points="78.5,17 87.5,23 78.5,29"
-        fill="url(#brandArrowGrad)"
-        stroke="url(#brandOrangeGrad)"
+        fill={`url(#${arrowId})`}
+        stroke={`url(#${orangeId})`}
         strokeWidth="0.9"
         strokeLinejoin="round"
         animate={
@@ -147,7 +153,7 @@ export const BrandMark: React.FC<BrandMarkProps> = ({
       {/* Trace 3 (Lower Mid) */}
       <path
         d="M 53,28 L 65,28 L 70,32"
-        stroke="url(#brandOrangeGrad)"
+        stroke={`url(#${orangeId})`}
         strokeWidth="1.8"
         strokeLinecap="round"
         strokeLinejoin="round"
@@ -157,7 +163,7 @@ export const BrandMark: React.FC<BrandMarkProps> = ({
         cx="73"
         cy="32"
         r="2"
-        stroke="url(#brandOrangeGrad)"
+        stroke={`url(#${orangeId})`}
         strokeWidth="1.4"
         fill="#111827"
       />
@@ -165,7 +171,7 @@ export const BrandMark: React.FC<BrandMarkProps> = ({
       {/* Trace 4 (Bottom) */}
       <path
         d="M 53,35 L 78,35 L 84,39"
-        stroke="url(#brandOrangeGrad)"
+        stroke={`url(#${orangeId})`}
         strokeWidth="1.8"
         strokeLinecap="round"
         strokeLinejoin="round"
@@ -175,7 +181,7 @@ export const BrandMark: React.FC<BrandMarkProps> = ({
         cx="87.5"
         cy="39"
         r="2.2"
-        stroke="url(#brandOrangeGrad)"
+        stroke={`url(#${orangeId})`}
         strokeWidth="1.4"
         fill="#111827"
       />

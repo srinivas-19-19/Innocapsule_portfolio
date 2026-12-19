@@ -45,9 +45,16 @@ export const Navbar: React.FC<NavbarProps> = ({
     { label: 'Projects', href: '#work', icon: FolderGit2, view: 'home' as const },
     { label: 'Team', href: '#team', icon: Users, view: 'home' as const },
     { label: 'Developers', href: '/developers', icon: Code2, view: 'developers' as const },
-    { label: 'Internships', href: '/internships', icon: GraduationCap, view: 'internships' as const },
     { label: 'Contact', href: '#contact', icon: Mail, view: 'home' as const },
   ]
+
+  const handleOpenInternships = (e: React.MouseEvent<HTMLAnchorElement>) => {
+    e.preventDefault()
+    if (onSelectView) {
+      onSelectView('internships')
+    }
+    window.scrollTo({ top: 0, behavior: 'smooth' })
+  }
 
   const handleNavClick = (
     e: React.MouseEvent,
@@ -89,9 +96,9 @@ export const Navbar: React.FC<NavbarProps> = ({
             : 'py-4 sm:py-5 bg-transparent'
         }`}
       >
-        <div className="w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between">
+        <div className="w-full max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 flex items-center justify-between gap-2 sm:gap-4">
           {/* Brand Logo (Left) */}
-          <div className="flex-1 flex items-center justify-start">
+          <div className="flex items-center justify-start shrink-0">
             <a
               href="#hero"
               onClick={(e) => {
@@ -104,17 +111,16 @@ export const Navbar: React.FC<NavbarProps> = ({
               className="flex items-center group focus:outline-none rounded-lg py-1 select-none"
               aria-label="Innocapsule Home"
             >
-              <BrandMark size={28} withText={true} />
+              <BrandMark size={24} withText={true} />
             </a>
           </div>
 
           {/* Center Floating Pill Navigation */}
-          <nav className="hidden md:flex items-center gap-0.5 lg:gap-1 px-2 lg:px-3 py-1.5 rounded-full bg-white/85 dark:bg-[#121620]/80 border border-black/[0.08] dark:border-white/[0.1] shadow-sm backdrop-blur-md">
+          <nav className="hidden lg:flex items-center gap-0.5 xl:gap-1 px-2 xl:px-3 py-1.5 rounded-full bg-white/85 dark:bg-[#121620]/80 border border-black/[0.08] dark:border-white/[0.1] shadow-sm backdrop-blur-md">
             {navItems.map((item) => {
               const Icon = item.icon
               const isDedicatedActive =
-                (item.view === 'developers' && currentView === 'developers') ||
-                (item.view === 'internships' && currentView === 'internships')
+                item.view === 'developers' && currentView === 'developers'
               const isHomeActive = item.label === 'Home' && currentView === 'home' && !scrolled
 
               return (
@@ -122,7 +128,7 @@ export const Navbar: React.FC<NavbarProps> = ({
                   key={item.label}
                   href={item.href}
                   onClick={(e) => handleNavClick(e, item)}
-                  className={`relative px-2.5 lg:px-3 py-1.5 text-xs font-semibold tracking-wide transition-all duration-200 rounded-full flex items-center gap-1 lg:gap-1.5 focus:outline-none ${
+                  className={`relative px-2.5 xl:px-3 py-1.5 text-xs font-semibold tracking-wide transition-all duration-200 rounded-full flex items-center gap-1.5 whitespace-nowrap focus:outline-none ${
                     isDedicatedActive
                       ? 'bg-[#FF4500] text-white shadow-[0_2px_12px_rgba(255,69,0,0.4)]'
                       : isHomeActive
@@ -130,27 +136,47 @@ export const Navbar: React.FC<NavbarProps> = ({
                       : 'text-neutral-600 dark:text-neutral-300 hover:text-neutral-900 dark:hover:text-white hover:bg-black/[0.03] dark:hover:bg-white/[0.05]'
                   }`}
                 >
-                  <Icon className={`w-3.5 h-3.5 ${isDedicatedActive ? 'text-white' : ''}`} />
+                  <Icon className={`w-3.5 h-3.5 hidden xl:block ${isDedicatedActive ? 'text-white' : ''}`} />
                   <span>{item.label}</span>
                 </a>
               )
             })}
           </nav>
 
-          {/* Right Action: Night Theme Toggle */}
-          <div className="flex-1 hidden md:flex items-center justify-end">
+          {/* Right Actions: Prominent Internships CTA + Theme Toggle (Desktop) */}
+          <div className="hidden lg:flex items-center justify-end gap-2.5 shrink-0">
+            <a
+              href="/internships"
+              onClick={handleOpenInternships}
+              className={`px-4 py-2 rounded-full bg-[#FF4500] hover:bg-[#E03E00] text-white text-xs font-bold tracking-wide shadow-[0_2px_14px_rgba(255,69,0,0.38)] hover:shadow-[0_4px_20px_rgba(255,69,0,0.5)] transition-all duration-200 inline-flex items-center gap-1.5 whitespace-nowrap shrink-0 ${
+                currentView === 'internships' ? 'ring-2 ring-[#FF4500]/40 ring-offset-2 ring-offset-[#F8F9FA] dark:ring-offset-[#090B0E]' : ''
+              }`}
+            >
+              <GraduationCap className="w-4 h-4 shrink-0" />
+              <span>Internships</span>
+            </a>
             <ThemeToggle size="md" />
           </div>
 
-          {/* Mobile Right Controls: Theme Toggle & Hamburger */}
-          <div className="flex items-center gap-2 md:hidden">
+          {/* Mobile & Tablet Right Controls: Internships Button + Theme Toggle + Hamburger */}
+          <div className="flex items-center gap-1.5 sm:gap-2 lg:hidden shrink-0">
+            <a
+              href="/internships"
+              onClick={handleOpenInternships}
+              className={`px-2.5 sm:px-3.5 py-1.5 sm:py-2 rounded-full bg-[#FF4500] hover:bg-[#E03E00] text-white text-[11px] sm:text-xs font-bold shadow-[0_2px_12px_rgba(255,69,0,0.35)] transition-all inline-flex items-center gap-1 whitespace-nowrap shrink-0 ${
+                currentView === 'internships' ? 'ring-2 ring-[#FF4500]/40' : ''
+              }`}
+            >
+              <GraduationCap className="w-3.5 h-3.5 shrink-0" />
+              <span>Internships</span>
+            </a>
             <ThemeToggle size="sm" />
             <button
               onClick={() => setMobileMenuOpen(true)}
-              className="p-2 rounded-lg text-neutral-700 dark:text-neutral-300 hover:text-black dark:hover:text-white bg-black/[0.04] dark:bg-white/[0.06] border border-black/[0.08] dark:border-white/[0.1] transition-colors"
+              className="p-1.5 sm:p-2 rounded-lg text-neutral-700 dark:text-neutral-300 hover:text-black dark:hover:text-white bg-black/[0.04] dark:bg-white/[0.06] border border-black/[0.08] dark:border-white/[0.1] transition-colors shrink-0"
               aria-label="Open navigation menu"
             >
-              <Menu className="w-5 h-5" />
+              <Menu className="w-4 h-4 sm:w-5 sm:h-5" />
             </button>
           </div>
         </div>
